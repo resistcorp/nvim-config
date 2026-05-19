@@ -24,11 +24,12 @@ return {
       end,
       desc = "Buffer Local Keymaps (which-key)",
     },
+    { "<leader>be", "<cmd>Neotree reveal<cr>", desc = "focus dans l'arbre"},
     { "<leader>w", group = "Windows / Splits" },
     { "<leader>wg", function() pick_and_do(function() end) end, desc = "Go to window" },
     { "<leader>ws", function() pick_and_do(function() vim.cmd("split") end) end, desc = "Split horizontal" },
     { "<leader>wv", function() pick_and_do(function() vim.cmd("vsplit") end) end, desc = "Split vertical" },
-    { "<leader>wd", "<C-w>q", desc = "Close window" },
+    { "<leader>wd", ":bp<bar>sp<bar>bn<bar>bd<CR>", desc = "Close buffer, keep window" },
   },
 }
 

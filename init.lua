@@ -12,4 +12,18 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
     end
   end,
 })
+vim.api.nvim_create_autocmd({ "FileType" }, {
+  pattern = "js",
+  callback = function()
+    local ok, err = pcall(vim.treesitter.start)
+    if not ok then
+      print("Erreur TS js: " .. err)
+    end
+    ok, err = pcall(vim.lsp.config('js'))
+    if not ok then
+      print("Erreur TS js: " .. err)
+    end
+ end,
+})
+
 require('nvim-treesitter').install { 'rust', 'javascript', 'svelte' }
